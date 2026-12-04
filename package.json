@@ -1,0 +1,23 @@
+{
+  "name": "illustac-vector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "イラストACのAI/EPS素材を無制限に近い形でダウンロードする個人用PWA + API",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "icons": "node scripts/make-icons.js public",
+    "test": "node test/smoke.js",
+    "deploy": "wrangler deploy",
+    "worker:dev": "wrangler dev",
+    "build:worker": "node scripts/build-worker.js",
+    "deploy:cf": "scripts/deploy-cf.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

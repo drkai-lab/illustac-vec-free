@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ベクタAC" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="イラストACのAI・EPS素材をすばやく検索してダウンロードできる個人用PWA" />
+  <title>ベクタAC — イラストAC AI/EPSダウンローダー</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="pin" class="pin hidden" role="dialog" aria-modal="true">
+    <form id="pin-form" class="pin-card">
+      <h1>アクセスキー</h1>
+      <p>このアプリは保護されています。設定したキーを入力してください。</p>
+      <input id="pin-input" type="password" autocomplete="current-password" placeholder="アクセスキー" required />
+      <button type="submit">開く</button>
+      <p id="pin-error" class="error"></p>
+    </form>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="/icon-192.png" alt="" width="34" height="34" />
+      <div>
+        <h1>ベクタAC</h1>
+        <p>イラストAC の AI / EPS を検索して保存</p>
+      </div>
+    </div>
+    <button id="install" class="ghost hidden">アプリを追加</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <form id="search-form" class="search" role="search">
+        <input id="q" type="search" placeholder="キーワード（例: 猫、ビジネス、年賀状）" autocomplete="off" enterkeyhint="search" />
+        <button type="submit" aria-label="検索">検索</button>
+      </form>
+      <div class="tags" id="tags">
+        <button data-q="猫">猫</button>
+        <button data-q="犬">犬</button>
+        <button data-q="花">花</button>
+        <button data-q="ビジネス">ビジネス</button>
+        <button data-q="年賀状">年賀状</button>
+        <button data-q="フレーム">フレーム</button>
+        <button data-q="アイコン">アイコン</button>
+      </div>
+      <p class="hint">検索結果は EPS / AI 対応素材のみ。ログイン不要で検索できます。</p>
+    </section>
+
+    <section id="status-line" class="status-line" aria-live="polite"></section>
+
+    <section id="results" class="grid" aria-live="polite"></section>
+
+    <nav id="pager" class="pager hidden" aria-label="ページ">
+      <button id="prev" class="ghost">← 前へ</button>
+      <span id="page-label">1</span>
+      <button id="next" class="ghost">次へ →</button>
+    </nav>
+
+    <section id="empty" class="empty hidden">
+      <p>まだ結果がありません。キーワードを入力して検索してください。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div id="pool" class="pool"></div>
+    <p>素材の著作権は各イラストレーターに帰属します。利用規約はイラストACをご確認ください。</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <template id="card-tpl">
+    <article class="card">
+      <a class="thumb" target="_blank" rel="noopener">
+        <img loading="lazy" alt="" />
+        <span class="badge"></span>
+      </a>
+      <div class="meta">
+        <h2></h2>
+        <p class="creator"></p>
+      </div>
+      <div class="actions">
+        <button class="dl" type="button">ダウンロード</button>
+        <a class="src" target="_blank" rel="noopener">元ページ</a>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
